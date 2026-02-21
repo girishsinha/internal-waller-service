@@ -3,7 +3,7 @@ import { transferSchema } from "../schemas/walletShema.js";
 import { topup, bonus, spend } from '../services/walletService.js';
 
 function handleError(res, error) {
-    if (error.message === 'Insufficient balance' || error.message === 'Request body is required!') {
+    if (error.message === 'Insufficient balance' || error.message === 'Request body cannot be empty') {
         return res.status(400).json({ error: error.message });
     }
 
@@ -20,9 +20,8 @@ function handleError(res, error) {
 
 export async function topupController(req, res) {
     try {
-        // console.log(req.body)
         if (!req.body) {
-            throw new Error('Request body is required!');
+            throw new Error('Request body cannot be empty');
         }
         const data = transferSchema.parse(req.body);
 
@@ -45,6 +44,9 @@ export async function topupController(req, res) {
 
 export async function bonusController(req, res) {
     try {
+        if (!req.body) {
+            throw new Error('Request body cannot be empty');
+        }
         const data = transferSchema.parse(req.body);
 
         const result = await bonus(data);
@@ -64,6 +66,9 @@ export async function bonusController(req, res) {
 }
 export async function spendController(req, res) {
     try {
+        if (!req.body) {
+            throw new Error('Request body cannot be empty');
+        }
         const data = transferSchema.parse(req.body);
 
         const result = await spend(data);
