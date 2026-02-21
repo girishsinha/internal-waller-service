@@ -1,5 +1,6 @@
 import express from 'express';
 import pool from './db.js';
+import router from './routes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -7,11 +8,9 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(express.json());
 
+app.use('/api', router);
 
-// Routes
-app.get('/', (req, res) => {
-    res.send('Welcome to Dino Venture!');
-});
+
 
 // Error handling
 app.use((err, req, res, next) => {
@@ -21,5 +20,5 @@ app.use((err, req, res, next) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(` Server running on http://localhost:${PORT}`);
 });
